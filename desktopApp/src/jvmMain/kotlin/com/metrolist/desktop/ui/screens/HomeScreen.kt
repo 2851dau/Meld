@@ -2,6 +2,7 @@
 
 package com.metrolist.desktop.ui.screens
 
+import com.metrolist.desktop.ui.components.DjCard
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -159,6 +160,7 @@ fun HomeScreen() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = MdSpacing.sm, bottom = 32.dp),
             header = { horizontalShelves ->
+                item(key = "dj") { DjCard() }
                 if (uiState.chips.isNotEmpty()) {
                     item(key = "chips") {
                         val scrollState = rememberScrollState()
