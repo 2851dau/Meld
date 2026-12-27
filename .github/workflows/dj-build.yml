@@ -1,0 +1,14 @@
+name: Build Meld with DJ
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    uses: ./.github/workflows/reusable-desktop-windows.yml
+    with:
+      run-verification: false
+      upload-artifact: true
+    secrets:
+      LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY || 'none' }}
+      LASTFM_SECRET: ${{ secrets.LASTFM_SECRET || 'none' }}
